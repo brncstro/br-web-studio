@@ -63,22 +63,25 @@ const i18nSelectors={
 '.topline span:first-child':'topLeft','.topline span:last-child':'topRight',
 '.navlinks a:nth-child(1)':'navStudio','.navlinks a:nth-child(2)':'navWork','.navlinks a:nth-child(3)':'navServices','.navlinks a:nth-child(4)':'navApproach',
 '.mobile-menu a:nth-of-type(1)':'navStudio','.mobile-menu a:nth-of-type(2)':'navWork','.mobile-menu a:nth-of-type(3)':'navServices','.mobile-menu a:nth-of-type(4)':'navApproach','.mobile-menu a:nth-of-type(5)':'navContact',
-'.nav-cta':'navCta','.hero-kicker':'heroKicker','.hero h1':'heroTitle','.hero-bottom p':'heroText','.hero-actions a:first-child span:first-child':'heroCta','.hero-actions a:last-child span:first-child':'heroWork','.hero-index':'heroIndex',
+'.nav-cta':'navCta','.hero-kicker':'heroKicker','.hero h1':'heroTitle','.hero-bottom p':'heroText','.hero-actions a:first-child span:first-child':'heroCta','.hero-actions a:last-child span:first-child':'heroWork','.hero-index span':'heroIndex',
 '.marquee-track span:nth-of-type(1)':'marquee1','.marquee-track span:nth-of-type(2)':'marquee2','.marquee-track span:nth-of-type(3)':'marquee3','.marquee-track span:nth-of-type(4)':'marquee4',
 '#studio .intro-aside .eyebrow':'studioLabel','#studio .intro-aside p':'studioAside','.intro-title':'introTitle','.intro-bottom p':'introText',
-'.work-head .eyebrow':'workLabel','.work-head .section-title':'workTitle','.work-head p':'workText','.feature-label':'featureLabel','.feature-copy .number':'featureNumber','.feature-copy p':'featureText','.text-link':'featureLink',
+'.work-head .eyebrow':'workLabel','.work-head .section-title':'workTitle','.work-head p':'workText','.feature-label':'featureLabel','.feature-copy .number':'featureNumber','.feature-copy p':'featureText','.text-link span:first-child':'featureLink',
 '#services .eyebrow':'servicesLabel','#services .section-title':'servicesTitle','.capabilities-head p':'servicesIntro',
 '.cap:nth-child(1) h3':'service1','.cap:nth-child(1) p':'service1Text','.cap:nth-child(2) h3':'service2','.cap:nth-child(2) p':'service2Text','.cap:nth-child(3) h3':'service3','.cap:nth-child(3) p':'service3Text','.cap:nth-child(4) h3':'service4','.cap:nth-child(4) p':'service4Text','.cap:nth-child(5) h3':'service5','.cap:nth-child(5) p':'service5Text','.cap:nth-child(6) h3':'service6','.cap:nth-child(6) p':'service6Text',
 '#approach .eyebrow':'approachLabel','.approach-title':'approachTitle','.approach-intro':'approachIntro',
 '.step:nth-child(1) h3':'step1','.step:nth-child(1) p':'step1Text','.step:nth-child(2) h3':'step2','.step:nth-child(2) p':'step2Text','.step:nth-child(3) h3':'step3','.step:nth-child(3) p':'step3Text','.step:nth-child(4) h3':'step4','.step:nth-child(4) p':'step4Text',
-'.statement .eyebrow':'statementLabel','.statement blockquote':'statementTitle','.statement .btn':'statementCta',
+'.statement .eyebrow':'statementLabel','.statement blockquote':'statementTitle','.statement .btn span:first-child':'statementCta',
 '.contact .eyebrow':'contactLabel','.contact h2':'contactTitle','.contact-copy':'contactText','.contact-copy strong':'contactPromise',
-'.contact-form .eyebrow':'formLabel','.contact-form h3':'formTitle','label[for=name]':'nameLabel','label[for=business]':'businessLabel','label[for=email]':'emailLabel','label[for=need]':'needLabel','label[for=details]':'detailsLabel','.contact-form button':'formSubmit','.form-note':'formNote',
-'.footer-brand p':'footerDesc','.footer-links:nth-of-type(1) b':'footerExplore','.footer-links:nth-of-type(2) b':'footerStart','.footer-links:nth-of-type(2) a:last-child':'footerQuote','.footer-links:nth-of-type(3) b':'footerSocial','.footer-links:nth-of-type(3) span:first-of-type':'footerInstagram','.footer-links:nth-of-type(3) span:last-of-type':'footerRemote','.footer-bottom span:nth-child(2)':'footerTag','.footer-bottom span:nth-child(3)':'footerMade'
+'.contact-form .eyebrow':'formLabel','.contact-form h3':'formTitle','label[for=name]':'nameLabel','label[for=business]':'businessLabel','label[for=email]':'emailLabel','label[for=need]':'needLabel','label[for=details]':'detailsLabel','.contact-form button span:first-child':'formSubmit','.form-note':'formNote',
+'.footer-brand p':'footerDesc','.footer-links:nth-of-type(2) b':'footerExplore','.footer-links:nth-of-type(3) b':'footerStart','.footer-links:nth-of-type(3) a:last-child':'footerQuote','.footer-links:nth-of-type(4) b':'footerSocial','.footer-links:nth-of-type(4) span:first-of-type':'footerInstagram','.footer-links:nth-of-type(4) span:last-of-type':'footerRemote','.footer-bottom span:nth-child(2)':'footerTag','.footer-bottom span:nth-child(3)':'footerMade'
 };
 Object.entries(i18nSelectors).forEach(([selector,key])=>{const el=document.querySelector(selector);if(el)el.dataset.i18n=key});
 const placeholderSelectors={'#name':'namePlaceholder','#business':'businessPlaceholder','#email':'emailPlaceholder','#details':'detailsPlaceholder'};
 Object.entries(placeholderSelectors).forEach(([selector,key])=>{const el=document.querySelector(selector);if(el)el.dataset.i18nPlaceholder=key});
+
+const contactCopy=document.querySelectorAll('.contact-copy');if(contactCopy[1])contactCopy[1].querySelector('strong')?.setAttribute('data-i18n','contactPromise');
+
 const needOptions=document.querySelectorAll('#need option');needOptions.forEach((el,i)=>el.dataset.i18n='need'+(i===0?'Choose':i));
 
 function setLanguage(lang){
