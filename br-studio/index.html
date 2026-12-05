@@ -120,6 +120,15 @@ main>section:not(.hero):before{content:"";position:absolute;inset:0;z-index:-1;p
  #motion-progress{display:none}
 }
 
+/* Motion refinement */
+#motion-progress{z-index:120!important;transform-origin:left}#motion-progress span{box-shadow:0 0 16px #bba27d99}
+.hero-art{transform-style:preserve-3d;will-change:transform}.hero-art .art-core{transform:translateZ(38px);box-shadow:0 24px 90px #bba27d20,inset 0 0 50px #ffffff12}
+.work,.approach,.contact{position:relative;isolation:isolate}.work:before,.approach:before,.contact:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(ellipse at 80% 10%,#bba27d12,transparent 42%)}
+.feature-project{transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .65s}.feature-project:hover{transform:translateY(-7px);box-shadow:0 35px 90px #0002}
+.cap h3{transition:transform .45s,color .35s}.cap:hover h3{transform:translateX(7px);color:var(--gold)}
+@media(max-width:850px){.hero{min-height:min(760px,calc(100svh - 106px))}.hero-inner{padding:72px 0 110px}.hero-art{opacity:.55;transform:scale(.78);transform-origin:center right}.feature-project{grid-template-columns:1fr}.feature-visual{min-height:clamp(280px,68vw,430px)}.feature-copy{min-height:340px;padding:32px 26px}.cap{grid-template-columns:36px 1fr 22px;gap:12px;padding:22px 0}.cap p{grid-column:2;grid-row:2}.cap .arrow{grid-column:3;grid-row:1}}
+@media(max-width:520px){.hero{min-height:690px}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero-actions .btn{justify-content:center;gap:9px;padding:15px 10px;font-size:9px}.hero-art{right:-25%;top:12%;opacity:.34}.work-head,.capabilities-head{display:block}.work-head p,.capabilities-head p{margin-top:22px}.feature-copy{padding:28px 22px}.contact-form{padding:25px 20px}.footer-top,.footer-bottom{flex-direction:column}.footer-bottom{line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.feature-project,.cap h3,.hero-art{transition:none!important;animation:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -305,5 +314,8 @@ document.querySelectorAll('.magnetic').forEach(el=>{if(!matchMedia('(pointer:fin
  addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
 })();
 
+</script>
+<script>
+(()=>{const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;const bar=document.querySelector('#motion-progress span');let raf=0;const paint=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')'};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true});paint();if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('story-visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('main section:not(.hero),.feature-project,.cap,.step').forEach(el=>io.observe(el));const active=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('header a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}),{rootMargin:'-35% 0px -55% 0px'});document.querySelectorAll('main section[id]').forEach(s=>active.observe(s))}if(fine&&!reduce){const hero=document.querySelector('.hero'),art=document.querySelector('.hero-art');if(hero&&art){let x=0,y=0,tx=0,ty=0;hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});hero.addEventListener('pointerleave',()=>{tx=ty=0});const loop=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;art.style.transform='translate3d('+x*13+'px,'+y*10+'px,0) rotateY('+x*5+'deg) rotateX('+(-y*4)+'deg)';requestAnimationFrame(loop)};requestAnimationFrame(loop)}document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.translate=((e.clientX-r.left-r.width/2)*.08)+'px '+((e.clientY-r.top-r.height/2)*.08)+'px'});el.addEventListener('pointerleave',()=>el.style.translate='0 0')})}const m=document.querySelector('#menuBtn'),nav=document.querySelector('#mobileMenu');if(m&&nav){m.setAttribute('aria-expanded','false');m.addEventListener('click',()=>m.setAttribute('aria-expanded',String(nav.classList.contains('open'))));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.setAttribute('aria-expanded','false')))}})();
 </script>
 </body></html>
