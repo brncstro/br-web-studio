@@ -253,6 +253,48 @@ main,footer{z-index:1}
 @media(max-width:420px){.process{grid-template-columns:1fr}.process article{min-height:190px}.process h3{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.card-art img{transition:none}}
 
+
+/* 3D FILM — BR WEB STUDIO */
+.world-film{position:relative;height:290svh;background:#080807;color:var(--fg);isolation:isolate}
+.world-stage{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse at 68% 48%,#252016 0%,#11100d 35%,#080807 75%)}
+.world-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,7,.82),rgba(8,8,7,.12) 68%),linear-gradient(0deg,rgba(8,8,7,.72),transparent 46%)}
+.world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.world-grain{position:absolute;inset:-40%;z-index:1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.world-topline{position:absolute;z-index:3;top:clamp(28px,5vh,58px);left:clamp(22px,8vw,130px);right:clamp(22px,8vw,130px);display:flex;justify-content:space-between;gap:20px;font:.68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#b5ad9e}
+.world-copy{position:absolute;z-index:3;left:clamp(22px,8vw,130px);bottom:clamp(70px,12vh,130px);max-width:min(660px,78vw)}
+.world-copy .world-chapter{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .65s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .65s ease;pointer-events:none}
+.world-copy .world-chapter.active{position:relative;opacity:1;transform:translateY(0);filter:blur(0);pointer-events:auto}
+.world-chapter .eyebrow{color:var(--accent);margin-bottom:20px}
+.world-chapter h2{font-size:clamp(3rem,8vw,8.2rem);line-height:.87;letter-spacing:-.07em;margin:0;text-wrap:balance}
+.world-chapter h2 em{font-family:var(--serif);font-weight:400;color:var(--accent)}
+.world-chapter p{max-width:470px;color:#c5beb1;font-size:clamp(.98rem,1.3vw,1.15rem);line-height:1.65;margin:24px 0 0}
+.world-progress{position:absolute;z-index:4;right:clamp(22px,5vw,76px);bottom:clamp(72px,12vh,130px);display:flex;flex-direction:column;align-items:center;gap:12px;color:#b5ad9e;font:.62rem var(--mono);letter-spacing:.12em}
+.world-progress-line{width:1px;height:110px;background:rgba(238,233,223,.2);position:relative;overflow:hidden}
+.world-progress-line:after{content:"";position:absolute;left:0;top:0;width:100%;height:30%;background:var(--accent);animation:worldProgress 3s ease-in-out infinite}
+@keyframes worldProgress{0%{transform:translateY(-110%)}100%{transform:translateY(360%)}}
+.world-bottom{position:absolute;z-index:3;left:clamp(22px,8vw,130px);right:clamp(22px,8vw,130px);bottom:25px;display:flex;justify-content:space-between;color:#817b70;font:.62rem var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.world-film + .section{padding-top:clamp(100px,14vw,190px)}
+@media(max-width:760px){
+ .world-film{height:250svh}
+ .world-stage{min-height:540px}
+ .world-stage:after{background:linear-gradient(0deg,rgba(8,8,7,.92),rgba(8,8,7,.2) 85%)}
+ .world-topline{top:26px}
+ .world-copy{left:24px;right:24px;bottom:95px;max-width:none}
+ .world-chapter h2{font-size:clamp(3.1rem,14vw,5.5rem)}
+ .world-chapter p{font-size:.96rem;max-width:34ch}
+ .world-progress{right:25px;bottom:28px;flex-direction:row;gap:9px}
+ .world-progress-line{width:62px;height:1px}
+ .world-bottom{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-film{height:auto;min-height:0}
+ .world-stage{position:relative;height:80svh}
+ .world-progress,.world-grain{display:none}
+ .world-copy .world-chapter{position:relative;opacity:1;transform:none;filter:none;margin-top:25px}
+ .world-copy{position:relative;left:auto;bottom:auto;padding:30px 24px;display:grid;gap:26px}
+ .world-chapter h2{font-size:clamp(2.7rem,10vw,5rem)}
+}
+
 </style>
 </head>
 
@@ -269,6 +311,20 @@ main,footer{z-index:1}
    <h1>Digital,<br><em>with intention.</em></h1>
    <p class="hero-copy">Não construímos apenas websites. Criamos experiências digitais que dão vida às marcas, aproximam pessoas e ajudam negócios a avançar.</p>
    <div class="hero-bottom">Desce. Há mais para descobrir.</div>
+  </div>
+ </section>
+ <section class="world-film" id="worldFilm" aria-label="Uma viagem pela visão da BR Web Studio">
+  <div class="world-stage">
+   <canvas class="world-canvas" id="worldCanvas" aria-hidden="true"></canvas>
+   <div class="world-grain"></div>
+   <div class="world-topline"><span>BR Web Studio® / Experiência digital</span><span>Uma nova dimensão</span></div>
+   <div class="world-copy">
+    <article class="world-chapter active" data-world-chapter="0"><p class="eyebrow">01 / Para lá do ecrã</p><h2>Não fazemos<br>páginas. Criamos<br><em>presença.</em></h2><p>O primeiro contacto com um negócio pode ser uma experiência. Um espaço digital com personalidade, profundidade e intenção.</p></article>
+    <article class="world-chapter" data-world-chapter="1"><p class="eyebrow">02 / Tudo ligado</p><h2>Design que<br>se sente. Tecnologia<br>que <em>responde.</em></h2><p>Imagem, movimento, conteúdo e interação trabalham em conjunto para tornar a marca mais clara, credível e memorável.</p></article>
+    <article class="world-chapter" data-world-chapter="2"><p class="eyebrow">03 / Feito para avançar</p><h2>Uma experiência.<br>Um negócio com<br>mais <em>vida.</em></h2><p>Não é apenas impressionar. É criar o caminho entre a curiosidade de quem chega e a ação de quem escolhe o teu negócio.</p></article>
+   </div>
+   <div class="world-progress"><span id="worldCount">01 — 03</span><i class="world-progress-line"></i><span>Scroll para viajar</span></div>
+   <div class="world-bottom"><span>Scroll-driven 3D sequence</span><span>Move through the story ↓</span></div>
   </div>
  </section>
  <section class="section">
@@ -343,5 +399,109 @@ main,footer{z-index:1}
  }
 })();
 </script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+(() => {
+ const section=document.querySelector('#worldFilm');
+ const canvas=document.querySelector('#worldCanvas');
+ if(!section||!canvas) return;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const chapters=[...document.querySelectorAll('[data-world-chapter]')];
+ const counter=document.querySelector('#worldCount');
+ const mobile=window.matchMedia('(max-width: 760px)').matches;
+ let progress=0,active=0,renderer,scene,camera,world,core,ringGroup,particles,raf=0;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const setProgress=()=>{
+  const rect=section.getBoundingClientRect();
+  const total=Math.max(1,section.offsetHeight-window.innerHeight);
+  progress=clamp(-rect.top/total,0,1);
+  const next=progress<.31?0:progress<.68?1:2;
+  if(next!==active){
+   active=next;
+   chapters.forEach((el,i)=>el.classList.toggle('active',i===active));
+   if(counter) counter.textContent='0'+(active+1)+' — 03';
+  }
+ };
+ window.addEventListener('scroll',setProgress,{passive:true});
+ setProgress();
+ if(reduce) return;
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.25:1.65));
+  renderer.setSize(window.innerWidth,window.innerHeight,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x080807,.055);
+  camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,.1,100);
+  camera.position.set(0,.15,9);
+  world=new THREE.Group();scene.add(world);
+  ringGroup=new THREE.Group();world.add(ringGroup);
+  const gold=new THREE.MeshPhysicalMaterial({color:0xc99a5c,metalness:.78,roughness:.22,clearcoat:1,clearcoatRoughness:.12});
+  const pale=new THREE.MeshStandardMaterial({color:0xe8dfce,metalness:.88,roughness:.2});
+  const dark=new THREE.MeshStandardMaterial({color:0x28251f,metalness:.9,roughness:.3,wireframe:true});
+  const ring1=new THREE.Mesh(new THREE.TorusGeometry(2.15,.026,12,180),gold);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.55,.009,8,180),pale);
+  ring2.rotation.x=.45;ring2.rotation.y=.3;
+  const ring3=new THREE.Mesh(new THREE.TorusGeometry(1.7,.014,8,160),gold);
+  ring3.rotation.x=1.05;ring3.rotation.y=-.55;
+  ringGroup.add(ring1,ring2,ring3);
+  core=new THREE.Group();ringGroup.add(core);
+  const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.95,2),new THREE.MeshPhysicalMaterial({color:0x8c704d,metalness:.68,roughness:.2,transmission:.22,thickness:.8,wireframe:false}));
+  const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.12,1),dark);
+  core.add(orb,wire);
+  const orbit=new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.012,180,8,2,5),pale);
+  orbit.rotation.set(.8,.3,.2);ringGroup.add(orbit);
+  const starGeo=new THREE.BufferGeometry(),count=mobile?650:1500,positions=new Float32Array(count*3);
+  for(let i=0;i<count;i++){
+   const radius=3+Math.random()*7,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);
+   positions[i*3]=radius*Math.sin(phi)*Math.cos(theta);
+   positions[i*3+1]=radius*Math.sin(phi)*Math.sin(theta);
+   positions[i*3+2]=radius*Math.cos(phi);
+  }
+  starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  particles=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xd9c5a5,size:mobile?.018:.024,transparent:true,opacity:.58,sizeAttenuation:true}));
+  scene.add(particles);
+  const ambient=new THREE.AmbientLight(0xb7a58c,1.35);scene.add(ambient);
+  const key=new THREE.PointLight(0xe9bd7a,38,18);key.position.set(3,3,4);scene.add(key);
+  const rim=new THREE.PointLight(0x788da0,22,16);rim.position.set(-4,-2,-3);scene.add(rim);
+  const clock=new THREE.Clock();
+  const render=()=>{
+   raf=requestAnimationFrame(render);
+   const t=clock.getElapsedTime(),p=progress;
+   ringGroup.rotation.y=t*.07+p*1.35;
+   ringGroup.rotation.x=Math.sin(t*.16)*.08+(p-.5)*.5;
+   ringGroup.rotation.z=Math.sin(t*.12)*.06+p*.42;
+   core.rotation.y=-t*.12+p*2.1;core.rotation.x=t*.08+p*.55;
+   orbit.rotation.z=t*.035-p*1.2;
+   particles.rotation.y=t*.012+p*.22;particles.rotation.x=t*.006;
+   const targetZ=8.7-p*2.15;
+   camera.position.z+=(targetZ-camera.position.z)*.035;
+   camera.position.x+=(Math.sin(p*Math.PI*2)*.62-camera.position.x)*.025;
+   camera.position.y+=((.12+Math.sin(p*Math.PI)*.38)-camera.position.y)*.025;
+   camera.lookAt(0,0,0);
+   const scale=1+Math.sin(p*Math.PI)*.18;
+   ringGroup.scale.setScalar(scale);
+   const hue=p<.5?0.105:0.11;
+   key.color.setHSL(hue,.38,.68);
+   renderer.render(scene,camera);
+  };
+  render();
+  const resize=()=>{
+   if(!renderer||!camera)return;
+   camera.aspect=window.innerWidth/window.innerHeight;
+   camera.updateProjectionMatrix();
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.25:1.65));
+   renderer.setSize(window.innerWidth,window.innerHeight,false);
+  };
+  window.addEventListener('resize',resize,{passive:true});
+ }catch(error){
+  canvas.style.display='none';
+  console.warn('3D scene unavailable; showing the visual fallback.',error);
+ }
+})();
+</script>
+
 </body>
 </html>
