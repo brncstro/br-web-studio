@@ -173,7 +173,7 @@ main>section:not(.hero):before{content:"";position:absolute;inset:0;z-index:-1;p
 .hero-cinematic{background:#0b0b0a}
 .hero-cinematic:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 68% 48%,transparent 20%,#08080755 76%,#080807a6 100%)}
 .hero-cinematic .hero-inner{position:relative}
-.hero-art{transform:translate3d(calc(var(--pointer-x,0)*12px),calc(var(--pointer-y,0)*9px),0) rotateY(calc(var(--pointer-x,0)*3deg)) rotateX(calc(var(--pointer-y,0)*-2deg));transition:transform .35s ease-out}
+.hero-art{translate:calc(var(--pointer-x,0)*12px) calc(var(--pointer-y,0)*9px);transition:translate .35s ease-out}
 .hero-art .art-core{filter:drop-shadow(0 28px 42px #0008)}
 .hero-grain{opacity:.075;mix-blend-mode:soft-light}
 .project-card{backface-visibility:hidden}
@@ -181,12 +181,12 @@ main>section:not(.hero):before{content:"";position:absolute;inset:0;z-index:-1;p
 #motion-canvas{contain:strict}
 @media(max-width:850px){
  #motion-canvas{display:none}
- .hero-art{transform:none!important;transition:none}
+  .hero-art{transform:none!important;translate:none!important;transition:none}
  .hero-cinematic .hero-inner{padding-top:68px}
  .hero-cinematic .hero-art{opacity:.92}
 }
 @media(prefers-reduced-motion:reduce){
- .hero-art{transform:none!important;transition:none!important}
+ .hero-art{transform:none!important;translate:none!important;transition:none!important}
  .hero-cinematic .hero-inner *{animation:none!important}
 }
 
@@ -400,7 +400,7 @@ document.querySelectorAll('.magnetic').forEach(el=>{if(!matchMedia('(pointer:fin
    gs.to('.hero-art',{yPercent:-12,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:1}});
    gs.to('.hero-copy',{yPercent:-12,autoAlpha:.35,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:1}});
    gs.utils.toArray('main>section:not(.hero)').forEach(section=>{
-    const items=section.querySelectorAll('.eyebrow,.section-title,.intro-title,.approach-title,.work-head>*,.intro-aside,.intro-bottom,.project-card,.cap,.step,.contact-grid>*,blockquote,.statement .btn');
+    const items=section.querySelectorAll('.eyebrow,.section-title,.intro-title,.approach-title,.work-head>*,.intro-aside,.intro-bottom,.cap,.step,.contact-grid>*,blockquote,.statement .btn');
     if(items.length)gs.fromTo(items,{y:38,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 76%',once:true}});
    });
    const projectCards=gs.utils.toArray('.project-card');
