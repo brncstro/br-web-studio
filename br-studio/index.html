@@ -99,7 +99,8 @@ main, footer { position: relative; z-index: 1; }
 .beat h2 { margin: 0; font-weight: 700; font-size: clamp(2.2rem, 7.2vw, 6.6rem); line-height: .98; letter-spacing: -.045em; font-variation-settings: "opsz" 96; text-wrap: balance; }
 .beat h1 em, .beat h2 em { font-size: 1.05em; }
 .beat .sub { margin: 1.6rem auto 0; max-width: 34rem; color: #bdb8ac; }
-.beat-a > div > * { animation: rise 1.7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * .28s + 1.5s); }
+.beat-a .hero-content > * { animation: rise 1.7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * .28s + 1.5s); }
+.beat-a .hero-content > h1 { animation: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(10px); } }
 .cue { display: inline-flex; align-items: center; gap: .8rem; margin-top: 2.6rem; }
 .cue i { display: block; width: 1px; height: 38px; background: linear-gradient(var(--fg), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
@@ -167,7 +168,7 @@ footer { padding: 2.4rem var(--gutter-r) calc(var(--bar) + 2rem) var(--gutter-l)
   .copy h3 { font-size: clamp(2.4rem, 13vw, 4rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .beat-a > div > *, .cue i, .grain, .streak i, .ring, .hero-photo img { animation: none; }
+  .beat-a .hero-content > *, .cue i, .grain, .streak i, .ring, .hero-photo img { animation: none; }
 }
 [hidden]{display:none!important}
 img{max-width:100%}
