@@ -72,11 +72,29 @@ main, footer { position: relative; z-index: 1; }
 .tick::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 12px; margin-top: -6px; background: var(--fg); opacity: .55; transition: opacity .2s, height .2s; }
 .tick:hover::before { opacity: 1; height: 18px; margin-top: -9px; background: var(--accent); }
 
+/* View Transitions nativas entre páginas do mesmo domínio */
+@view-transition { navigation: auto; }
+:root { view-transition-name: br-page; }
+::view-transition-old(br-page) { animation: br-page-out .34s cubic-bezier(.22,.7,.25,1) both; }
+::view-transition-new(br-page) { animation: br-page-in .52s cubic-bezier(.22,.7,.25,1) both; }
+@keyframes br-page-out { to { opacity: 0; filter: blur(5px); transform: scale(.99); } }
+@keyframes br-page-in { from { opacity: 0; filter: blur(8px); transform: scale(1.015); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(br-page), ::view-transition-new(br-page) { animation: none; }
+}
+
 /* palco: por defeito é uma página normal (reduced-motion / sem scripts); .is-film faz dele um filme */
 .film { position: relative; }
 .stage { position: relative; }
 .beat { display: grid; place-items: center; text-align: center; padding: 14vh var(--gutter-r) 14vh var(--gutter-l); min-height: 70svh; position: relative; z-index: 5; }
-.beat > div { max-width: 1100px; }
+ .beat > div { max-width: 1100px; }
+.beat-a { isolation: isolate; overflow: hidden; background: #0c0c0a; }
+.hero-photo { position: absolute; inset: -5%; z-index: -2; overflow: hidden; pointer-events: none; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,12,10,.78), rgba(12,12,10,.38) 52%, rgba(12,12,10,.62)), linear-gradient(0deg, rgba(12,12,10,.82), transparent 58%); }
+.hero-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 54%; opacity: .68; filter: saturate(.62) contrast(1.08) brightness(.78); transform: scale(1.06); animation: heroDrift 26s cubic-bezier(.4,0,.2,1) infinite alternate; }
+@keyframes heroDrift { from { transform: scale(1.06) translate3d(-.5%,0,0); } to { transform: scale(1.18) translate3d(.7%,-1.2%,0); } }
+.hero-content { position: relative; z-index: 2; }
+.beat h1, .beat h2, .copy h3, .credits h3, .final h2 { will-change: clip-path, transform; }
 .beat h1 { margin: 1.2rem 0 0; font-weight: 700; font-size: clamp(2.7rem, 10.4vw, 9.6rem); line-height: .94; letter-spacing: -.045em; font-variation-settings: "opsz" 96; text-wrap: balance; }
 .beat h2 { margin: 0; font-weight: 700; font-size: clamp(2.2rem, 7.2vw, 6.6rem); line-height: .98; letter-spacing: -.045em; font-variation-settings: "opsz" 96; text-wrap: balance; }
 .beat h1 em, .beat h2 em { font-size: 1.05em; }
@@ -149,7 +167,7 @@ footer { padding: 2.4rem var(--gutter-r) calc(var(--bar) + 2rem) var(--gutter-l)
   .copy h3 { font-size: clamp(2.4rem, 13vw, 4rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .beat-a > div > *, .cue i, .grain, .streak i, .ring { animation: none; }
+  .beat-a > div > *, .cue i, .grain, .streak i, .ring, .hero-photo img { animation: none; }
 }
 [hidden]{display:none!important}
 img{max-width:100%}
@@ -179,7 +197,10 @@ img{max-width:100%}
     <div class="stage" id="stage">
 
       <div class="beat beat-a" id="bA">
-        <div>
+        <div class="hero-photo l" data-d=".22" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=88" alt="" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-content">
           <p class="mono" style="--i:0">BR Web Studio apresenta</p>
           <h1 style="--i:1">Digital, <em>with intention.</em></h1>
           <p class="sub" style="--i:2">Um filme sobre o teu negócio.</p>
@@ -388,7 +409,14 @@ img{max-width:100%}
 
     if (window.Lenis) {
       try {
-        lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+        lenis = new Lenis({
+          lerp: 0.075,
+          smoothWheel: true,
+          wheelMultiplier: 0.88,
+          touchMultiplier: 1.05,
+          syncTouch: false,
+          gestureOrientation: 'vertical'
+        });
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
         gsap.ticker.lagSmoothing(0);
@@ -431,14 +459,29 @@ img{max-width:100%}
     });
     tl.to({}, { duration: 100 }, 0);
 
-    function beatIn(el, t) { tl.fromTo(el, { autoAlpha: 0, y: 36, filter: 'blur(14px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 2.4, ease: 'power2.out' }, t); }
+    function beatIn(el, t) {
+      tl.fromTo(el, { autoAlpha: 0, y: 36, filter: 'blur(14px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 2.4, ease: 'power2.out' }, t);
+      var heading = $('h1, h2', el);
+      if (heading) {
+        tl.fromTo(heading,
+          { clipPath: 'inset(0 0 105% 0)', yPercent: 14 },
+          { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.9, ease: 'power3.out' },
+          t + 0.12
+        );
+      }
+    }
     function beatOut(el, t) { tl.to(el, { autoAlpha: 0, y: -30, filter: 'blur(14px)', duration: 2.2, ease: 'power2.in' }, t); }
 
     /* hidden at start (except beat A) */
     gsap.set(['#bB', '#bC', '#bD', '#bE', '#credits', '#contact'].map(function (s) { return $(s); }), { autoAlpha: 0 });
     gsap.set(shots, { autoAlpha: 0 });
 
-    /* ATO I – abertura */
+    /* ATO I – abertura: máscara tipográfica da primeira frase */
+    tl.fromTo($('#bA h1'),
+      { clipPath: 'inset(0 0 105% 0)', yPercent: 14 },
+      { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 2.1, ease: 'power3.out' },
+      1.8
+    );
     beatOut($('#bA'), 8);
     /* ATO II – a história */
     beatIn($('#bB'), 11.5); beatOut($('#bB'), 20.5);
@@ -480,7 +523,15 @@ img{max-width:100%}
         tl.fromTo(l, { x: -d * 150 }, { x: d * 150, duration: D }, s);
       });
       var copy = $('.copy', shot);
+      var shotTitle = $('h3', copy);
       tl.fromTo(copy, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power2.out' }, s + 1.2);
+      if (shotTitle) {
+        tl.fromTo(shotTitle,
+          { clipPath: 'inset(0 0 105% 0)', yPercent: 12 },
+          { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.45, ease: 'power3.out' },
+          s + 1.28
+        );
+      }
       tl.to(copy, { autoAlpha: 0, y: -14, duration: 0.8 }, s + D - 1.8);
       tl.to(shot, { autoAlpha: 0, duration: 0.8 }, s + D - 0.8);
       cut(s + 0.2);
@@ -491,6 +542,14 @@ img{max-width:100%}
     tl.fromTo(cr, { autoAlpha: 1, y: function () { return window.innerHeight; } }, { y: function () { return -cr.offsetHeight; }, duration: 17.5 }, 76.5);
     tl.call(hit, null, 78);
     tl.fromTo($('#contact'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 2.6, ease: 'power2.out' }, 93.4);
+    var finalTitle = $('#contact h2');
+    if (finalTitle) {
+      tl.fromTo(finalTitle,
+        { clipPath: 'inset(0 0 105% 0)', yPercent: 12 },
+        { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.8, ease: 'power3.out' },
+        94
+      );
+    }
 
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { ScrollTrigger.refresh(); }); }
   }
