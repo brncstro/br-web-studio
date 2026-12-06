@@ -172,516 +172,174 @@ footer { padding: 2.4rem var(--gutter-r) calc(var(--bar) + 2rem) var(--gutter-l)
 }
 [hidden]{display:none!important}
 img{max-width:100%}
+
+/* BR WEB STUDIO — experiência editorial v2 */
+:root{--bg:#0b0b09;--fg:#eee9df;--mute:#aaa497;--line:rgba(238,233,223,.16);--accent:#d8aa69}
+html{scroll-behavior:auto}body{overflow-x:hidden;background:var(--bg);color:var(--fg)}
+#gl,.fx,.grain,.curtain,.bar.bot,.bar.top{display:none!important}
+main,footer{z-index:1}
+.site-nav{position:absolute;z-index:20;top:0;left:0;right:0;padding:30px clamp(22px,5vw,76px);display:flex;align-items:center;justify-content:space-between}
+.site-nav .logo{font-size:1.05rem}.site-nav .nav-link{font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:12px 19px}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:clamp(120px,18vh,190px) clamp(22px,8vw,130px) clamp(70px,11vh,120px);isolation:isolate}
+.hero-media{position:absolute;inset:-5%;z-index:-2}.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(.55) saturate(.58);transform:scale(1.05)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,7,.8),rgba(8,8,7,.12) 80%),linear-gradient(0deg,#0b0b09 0%,transparent 62%)}
+.hero-inner{max-width:1100px}.eyebrow{font: .7rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#c5bdae}
+.hero h1{font-size:clamp(3.6rem,10vw,10rem);line-height:.88;letter-spacing:-.065em;margin:28px 0 30px;max-width:1100px}
+.hero h1 em,.section-title em{font-family:var(--serif);font-weight:400;color:var(--accent)}
+.hero-copy{font-size:clamp(1rem,1.5vw,1.25rem);max-width:520px;color:#d0cabe;line-height:1.65}
+.hero-bottom{display:flex;align-items:center;gap:18px;margin-top:55px;font: .68rem var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#c5bdae}
+.hero-bottom:before{content:"";height:1px;width:48px;background:var(--accent)}
+.section{padding:clamp(100px,14vw,190px) clamp(22px,8vw,130px);position:relative}
+.intro-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;align-items:start}
+.section-title{font-size:clamp(2.7rem,6.6vw,7rem);line-height:.98;letter-spacing:-.055em;margin:0;max-width:1000px}
+.intro-copy{font-size:clamp(1.08rem,1.7vw,1.45rem);line-height:1.7;color:#c5c0b5;max-width:650px;margin:12px 0 0}
+.intro-copy strong{color:var(--fg);font-weight:500}
+.horizontal-section{padding:90px 0 110px;overflow:hidden}
+.horizontal-head{padding:0 clamp(22px,8vw,130px) 55px;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.horizontal-head p{max-width:330px;color:var(--mute);font-size:.95rem;margin:0}
+.horizontal-track{display:flex;gap:22px;padding:0 clamp(22px,8vw,130px);width:max-content}
+.experience-card{width:min(68vw,760px);height:min(68vh,680px);min-height:500px;position:relative;overflow:hidden;border:1px solid var(--line);background:#171714}
+.experience-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,7,6,.94),rgba(7,7,6,.06) 76%)}
+.card-art{position:absolute;inset:0;overflow:hidden}
+.card-art img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.experience-card:hover .card-art img{transform:scale(1.045)}
+.card-art .art-word{position:absolute;top:8%;left:7%;font-size:clamp(5rem,13vw,12rem);line-height:.8;letter-spacing:-.09em;font-weight:700;color:rgba(255,255,255,.13)}
+.card-content{position:absolute;z-index:2;left:clamp(24px,4vw,55px);right:clamp(24px,4vw,55px);bottom:clamp(28px,5vw,64px)}
+.card-index{font: .68rem var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.card-content h3{font-size:clamp(2.5rem,5vw,5.4rem);letter-spacing:-.06em;line-height:.95;margin:17px 0}
+.card-content p{max-width:470px;color:#d0cabe;line-height:1.6;margin:0}
+.card-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.card-tags span{font: .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.26);padding:8px 11px;border-radius:99px}
+.rail-note{display:flex;justify-content:space-between;padding:24px clamp(22px,8vw,130px) 0;color:var(--mute);font:.68rem var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.value-section{background:#e8e1d5;color:#191814;padding-top:clamp(100px,13vw,170px);padding-bottom:clamp(100px,13vw,170px)}
+.value-section .eyebrow{color:#766b5c}.value-section .section-title em{color:#9a7042}
+.value-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;margin-top:75px}
+.value-lead{font-size:clamp(1.2rem,2vw,1.8rem);line-height:1.55;max-width:520px}
+.value-items{border-top:1px solid rgba(25,24,20,.25)}
+.value-item{padding:24px 0;border-bottom:1px solid rgba(25,24,20,.25);display:grid;grid-template-columns:50px 1fr;gap:15px}
+.value-item .num{font: .7rem var(--mono);color:#92734e;padding-top:6px}
+.value-item h3{font-size:1.35rem;margin:0 0 7px;letter-spacing:-.03em}
+.value-item p{margin:0;color:#625b50;line-height:1.6;max-width:490px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:75px;background:var(--line);border:1px solid var(--line)}
+.process article{background:var(--bg);padding:30px 26px 35px;min-height:270px}
+.process .step{font: .68rem var(--mono);color:var(--accent);letter-spacing:.14em}
+.process h3{font-size:1.5rem;letter-spacing:-.04em;margin:42px 0 12px}
+.process p{font-size:.92rem;color:var(--mute);line-height:1.6;margin:0}
+.statement{padding:clamp(120px,18vw,230px) 22px;text-align:center;background:#11110e}
+.statement p{max-width:1000px;margin:auto;font-size:clamp(2.7rem,7vw,7.5rem);line-height:.98;letter-spacing:-.06em}
+.statement em{font-family:var(--serif);color:var(--accent);font-weight:400}
+.contact-section{padding:clamp(110px,16vw,200px) clamp(22px,8vw,130px);display:grid;grid-template-columns:1.2fr .8fr;gap:7vw;align-items:end}
+.contact-section h2{font-size:clamp(3rem,8vw,8rem);letter-spacing:-.065em;line-height:.9;margin:20px 0}
+.contact-section h2 em{font-family:var(--serif);color:var(--accent);font-weight:400}
+.contact-side p{color:#bdb7aa;line-height:1.7;max-width:430px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.contact-actions .btn{padding:14px 22px}.contact-actions .btn.solid{background:var(--accent);color:#17130d}
+.site-footer{border-top:1px solid var(--line);padding:30px clamp(22px,5vw,76px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-footer span{font:.65rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.reveal{opacity:0;transform:translateY(35px)}
+@media(max-width:800px){
+ .site-nav{padding:22px}.hero{padding:150px 24px 72px;min-height:92svh}.hero h1{font-size:clamp(3.5rem,16vw,6.5rem)}
+ .section{padding:100px 24px}.intro-grid,.value-grid,.contact-section{grid-template-columns:1fr;gap:35px}
+ .horizontal-head{padding:0 24px 32px;display:block}.horizontal-head p{margin-top:20px}
+ .horizontal-track{padding:0 24px;gap:14px;overflow:visible}
+ .experience-card{width:84vw;height:66svh;min-height:490px}
+ .card-content{left:25px;right:25px;bottom:30px}
+ .process{grid-template-columns:1fr 1fr;margin-top:45px}
+ .process article{min-height:230px;padding:24px 18px}.process h3{margin-top:30px;font-size:1.25rem}
+ .value-grid{margin-top:45px}.statement{padding:130px 24px}
+ .contact-section{padding:110px 24px}.site-footer{padding:25px 24px}
+}
+@media(max-width:420px){.process{grid-template-columns:1fr}.process article{min-height:190px}.process h3{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.card-art img{transition:none}}
+
 </style>
 </head>
+
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="fx grade" id="grade"></div>
-<div class="fx vig"></div>
-<div class="fx flash" id="flash"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="curtain" aria-hidden="true"></div>
-
-<div class="bar top">
-  <a class="logo" href="#top" aria-label="BR Web Studio">BR<small>Web Studio®</small></a>
-  <span class="mono chapter hud-film" id="chapter">Abertura</span>
-  <a class="btn sm" id="hudcta" href="#contact">Iniciar um projeto ↗</a>
-</div>
-<div class="bar bot">
-  <span class="tc hud-film" id="tc">00:00:00</span>
-  <div class="track hud-film" id="track" role="group" aria-label="Capítulos do filme"><div class="fill" id="fill"></div></div>
-  <button class="btn sm" id="snd" type="button" aria-pressed="false">Som: desligado</button>
-</div>
-
+<nav class="site-nav">
+ <a class="logo" href="#top">BR<small>Web Studio®</small></a>
+ <a class="nav-link" href="#contact">Vamos conversar ↗</a>
+</nav>
 <main id="top">
-  <section class="film" id="film">
-    <div class="stage" id="stage">
-
-      <div class="beat beat-a" id="bA">
-        <div class="hero-photo l" data-d=".22" aria-hidden="true">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=88" alt="" fetchpriority="high" decoding="async">
-        </div>
-        <div class="hero-content">
-          <p class="mono" style="--i:0">BR Web Studio apresenta</p>
-          <h1 style="--i:1">Digital, <em>with intention.</em></h1>
-          <p class="sub" style="--i:2">Um filme sobre o teu negócio.</p>
-          <span class="mono cue" style="--i:3">Faz scroll para começar <i></i></span>
-        </div>
-      </div>
-
-      <div class="beat" id="bB"><div><h2>Toda a marca tem uma <em>história.</em></h2></div></div>
-      <div class="beat" id="bC"><div><h2>A maioria dos websites limita-se a <em>existir.</em></h2></div></div>
-      <div class="beat" id="bD"><div><h2>Nós desenhamos o <em>primeiro capítulo.</em></h2><p class="mono" style="margin-top:2rem">Estratégia · Design · Movimento</p></div></div>
-      <div class="beat" id="bE"><div><p class="mono">Projetos selecionados · Conceitos independentes</p><h2 style="margin-top:1.4rem">Três universos. <em>Uma intenção.</em></h2></div></div>
-
-      <article class="shot p-vanta" id="s1">
-        <div class="shot-scene" aria-hidden="true">
-          <div class="l glow" data-d=".15"></div>
-          <div class="l word" data-d=".35">VANTA</div>
-          <div class="l streak" data-d=".5" style="top:36%;left:4%;width:72%"><i></i></div>
-          <div class="l streak" data-d=".8" style="top:46%;left:20%;width:78%"><i style="--dl:-2s"></i></div>
-          <div class="l streak" data-d="1.1" style="top:55%;left:-4%;width:60%"><i style="--dl:-4s"></i></div>
-          <div class="l streak" data-d=".65" style="top:63%;left:30%;width:66%"><i style="--dl:-1s"></i></div>
-        </div>
-        <div class="shade"></div>
-        <div class="copy">
-          <p class="mono"><span>Plano 1</span><span>Automotive &amp; Detailing</span></p>
-          <h3>VANTA <em>Automotive Atelier.</em></h3>
-          <p>Uma presença digital de carácter para um atelier automóvel. Sofisticação, precisão e movimento, com foco nos serviços e nos pedidos de contacto.</p>
-          <a class="btn" href="https://vanta-automotive-blond.vercel.app" target="_blank" rel="noopener">Explorar demonstração ↗</a>
-        </div>
-      </article>
-
-      <article class="shot p-nor" id="s2">
-        <div class="shot-scene" aria-hidden="true">
-          <div class="l sun" data-d=".3" style="right:18%;top:14%;width:16vmax;height:16vmax"></div>
-          <div class="l word" data-d=".25">NŌR</div>
-          <div class="l arch" data-d=".5" style="right:6%;width:30vmax;height:58vmax;background:#8a7154"></div>
-          <div class="l arch" data-d=".8" style="right:30%;width:22vmax;height:42vmax;background:#6e5a42"></div>
-          <div class="l arch" data-d="1.05" style="right:48%;width:17vmax;height:30vmax;background:#a58b68"></div>
-        </div>
-        <div class="shade"></div>
-        <div class="copy">
-          <p class="mono"><span>Plano 2</span><span>Arquitetura &amp; Interiores</span></p>
-          <h3>NŌR <em>Atelier.</em></h3>
-          <p>Uma experiência editorial e sensorial para um estúdio de arquitetura, onde a matéria, a luz e a narrativa conduzem a descoberta dos projetos.</p>
-          <a class="btn" href="https://nor-atelier-gules.vercel.app" target="_blank" rel="noopener">Explorar demonstração ↗</a>
-        </div>
-      </article>
-
-      <article class="shot p-marea" id="s3">
-        <div class="shot-scene" aria-hidden="true">
-          <div class="l sun" data-d=".25" style="right:20%;top:16%;width:15vmax;height:15vmax;opacity:.9"></div>
-          <div class="l word" data-d=".3">MARÉA</div>
-          <div class="l rw" data-d=".2" style="left:68%;top:64%;--s:72vmax"><i class="ring"></i></div>
-          <div class="l rw" data-d=".45" style="left:68%;top:64%;--s:50vmax"><i class="ring" style="--dl:-2s"></i></div>
-          <div class="l rw" data-d=".7" style="left:68%;top:64%;--s:32vmax"><i class="ring" style="--dl:-4s"></i></div>
-          <div class="l rw" data-d="1" style="left:68%;top:64%;--s:16vmax"><i class="ring" style="--dl:-6s"></i></div>
-          <div class="l wave" data-d=".9" style="left:0;right:0;top:78%"></div>
-          <div class="l wave" data-d="1.2" style="left:10%;right:0;top:84%"></div>
-          <div class="l wave" data-d="1.5" style="left:0;right:12%;top:91%"></div>
-        </div>
-        <div class="shade"></div>
-        <div class="copy">
-          <p class="mono"><span>Plano 3</span><span>Hotelaria &amp; Turismo</span></p>
-          <h3>MARÉA <em>Retreat.</em></h3>
-          <p>Um convite visual a abrandar. Uma experiência de hospitalidade que combina atmosfera, descoberta e um percurso simples até ao pedido de disponibilidade.</p>
-          <a class="btn" href="https://marea-retreat-git-main-bacfidalgo-6866s-projects.vercel.app" target="_blank" rel="noopener">Explorar demonstração ↗</a>
-        </div>
-      </article>
-
-      <div class="credits" id="credits">
-        <p class="mono">Realização</p>
-        <h3>BR Web Studio</h3>
-        <dl>
-          <div><dt>Estratégia digital</dt><dd>Objetivos, estrutura e percurso do utilizador, antes de desenhar.</dd></div>
-          <div><dt>Design de website</dt><dd>Uma linguagem visual própria, alinhada com a tua marca.</dd></div>
-          <div><dt>Desenvolvimento web</dt><dd>Rápido, responsivo e construído para todos os ecrãs.</dd></div>
-          <div><dt>Motion &amp; interação</dt><dd>Animação com intenção, para surpreender sem distrair.</dd></div>
-          <div><dt>Ferramentas de conversão</dt><dd>Formulários, WhatsApp, orçamentos e marcações integrados.</dd></div>
-          <div><dt>Lançamento &amp; suporte</dt><dd>Publicação, otimização técnica e apoio contínuo.</dd></div>
-        </dl>
-        <p class="mono end">Com o teu negócio no papel principal.</p>
-      </div>
-
-      <div class="final" id="contact">
-        <div>
-          <p class="mono">Próximo capítulo</p>
-          <h2>Faz o teu próximo movimento digital <em>contar.</em></h2>
-          <p class="sub">Conta-nos um pouco sobre o teu negócio e o que gostavas de alcançar. Uma conversa direta, sem compromisso.</p>
-          <div class="final-actions">
-            <a class="btn solid" id="mailto" href="#contact">Escrever email ↗</a>
-            <span class="mail" id="mail">bacfidalgo@gmail.com</span>
-            <button class="btn" id="copy" type="button">Copiar</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
+ <section class="hero">
+  <div class="hero-media"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=88" alt="" fetchpriority="high"></div>
+  <div class="hero-inner">
+   <p class="eyebrow">BR Web Studio · Portugal</p>
+   <h1>Digital,<br><em>with intention.</em></h1>
+   <p class="hero-copy">Não construímos apenas websites. Criamos experiências digitais que dão vida às marcas, aproximam pessoas e ajudam negócios a avançar.</p>
+   <div class="hero-bottom">Desce. Há mais para descobrir.</div>
+  </div>
+ </section>
+ <section class="section">
+  <div class="intro-grid">
+   <p class="eyebrow">01 / A nossa visão</p>
+   <div><h2 class="section-title reveal">O teu negócio merece mais do que <em>estar online.</em></h2>
+   <p class="intro-copy reveal">Um website não tem de ser uma página estática com texto, imagens e um botão. Pode ser o primeiro contacto com a tua marca. Pode despertar curiosidade, transmitir confiança, mostrar o valor do que fazes e transformar uma visita numa oportunidade real. <strong>É essa experiência que desenhamos.</strong></p></div>
+  </div>
+ </section>
+ <section class="horizontal-section" id="experiencia">
+  <div class="horizontal-head"><div><p class="eyebrow">02 / O que criamos</p><h2 class="section-title reveal">Muito mais do que<br><em>uma página.</em></h2></div><p>Cada elemento tem um propósito. Cada interação deve aproximar o visitante do negócio.</p></div>
+  <div class="horizontal-track" id="horizontalTrack">
+   <article class="experience-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85" alt="" loading="lazy"><span class="art-word">01</span></div><div class="card-content"><span class="card-index">01 — Presença & identidade</span><h3>Uma marca que se faz sentir.</h3><p>Traduzimos a personalidade do negócio numa presença digital coerente, distinta e memorável. Não usamos fórmulas visuais iguais para todos.</p><div class="card-tags"><span>Direção criativa</span><span>Design à medida</span><span>Identidade digital</span></div></div></article>
+   <article class="experience-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85" alt="" loading="lazy"><span class="art-word">02</span></div><div class="card-content"><span class="card-index">02 — Experiência & interação</span><h3>Não se limita a mostrar. Envolve.</h3><p>Movimento, narrativa, animação e navegação intuitiva. Criamos experiências que convidam a explorar, sem sacrificar clareza ou facilidade de utilização.</p><div class="card-tags"><span>Motion design</span><span>Interações</span><span>Experiência mobile</span></div></div></article>
+   <article class="experience-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?auto=format&fit=crop&w=1600&q=85" alt="" loading="lazy"><span class="art-word">03</span></div><div class="card-content"><span class="card-index">03 — Estratégia & conversão</span><h3>Da curiosidade à ação.</h3><p>Organizamos a informação e criamos percursos claros para que o visitante saiba o que fazer a seguir: contactar, marcar, pedir orçamento ou comprar.</p><div class="card-tags"><span>Estrutura</span><span>Formulários</span><span>Marcações</span></div></div></article>
+   <article class="experience-card"><div class="card-art"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85" alt="" loading="lazy"><span class="art-word">04</span></div><div class="card-content"><span class="card-index">04 — Tecnologia & evolução</span><h3>Preparado para crescer contigo.</h3><p>Desenvolvimento responsivo, desempenho cuidado e integrações úteis. O website deve funcionar bem hoje e acompanhar a evolução do negócio.</p><div class="card-tags"><span>Desenvolvimento</span><span>Performance</span><span>Integrações</span></div></div></article>
+  </div>
+  <div class="rail-note"><span>Explora a experiência</span><span>Scroll para continuar →</span></div>
+ </section>
+ <section class="section value-section">
+  <p class="eyebrow">03 / O impacto</p>
+  <h2 class="section-title reveal">Um bom website não é um custo decorativo. É uma <em>ferramenta de negócio.</em></h2>
+  <div class="value-grid"><p class="value-lead reveal">A presença digital deve trabalhar mesmo quando tu não estás a trabalhar. Deve explicar o que fazes, responder às primeiras dúvidas e facilitar o próximo passo.</p>
+   <div class="value-items">
+    <article class="value-item"><span class="num">01</span><div><h3>Credibilidade imediata</h3><p>Uma apresentação profissional que transmite cuidado, confiança e atenção ao detalhe.</p></div></article>
+    <article class="value-item"><span class="num">02</span><div><h3>Mais clareza para o cliente</h3><p>Serviços, informação e diferenciação organizados para serem compreendidos sem esforço.</p></div></article>
+    <article class="value-item"><span class="num">03</span><div><h3>Menos fricção, mais ação</h3><p>Contactos, pedidos de orçamento, reservas ou compras integrados no percurso.</p></div></article>
+    <article class="value-item"><span class="num">04</span><div><h3>Uma presença que evolui</h3><p>Uma base digital preparada para acompanhar novos serviços, campanhas e objetivos.</p></div></article>
+   </div>
+  </div>
+ </section>
+ <section class="section">
+  <p class="eyebrow">04 / Como trabalhamos</p><h2 class="section-title reveal">Da primeira conversa a uma experiência <em>completa.</em></h2>
+  <div class="process">
+   <article><span class="step">ETAPA 01</span><h3>Perceber</h3><p>Conhecemos o negócio, o público, os objetivos e aquilo que o torna diferente.</p></article>
+   <article><span class="step">ETAPA 02</span><h3>Desenhar</h3><p>Definimos a direção visual, a estrutura e a experiência antes de construir.</p></article>
+   <article><span class="step">ETAPA 03</span><h3>Construir</h3><p>Desenvolvemos, integramos e afinamos cada detalhe para desktop e telemóvel.</p></article>
+   <article><span class="step">ETAPA 04</span><h3>Lançar & evoluir</h3><p>Colocamos o projeto online e ajudamos a preparar os próximos passos.</p></article>
+  </div>
+ </section>
+ <section class="statement"><p>Não entregamos só um website. Criamos o espaço digital onde o teu negócio ganha <em>vida.</em></p></section>
+ <section class="contact-section" id="contact">
+  <div><p class="eyebrow">05 / O próximo passo</p><h2>Vamos dar vida<br>à tua <em>ideia?</em></h2></div>
+  <div class="contact-side"><p>Conta-nos o que fazes, o que queres melhorar e onde gostavas de chegar. Vamos pensar numa experiência digital à medida do teu negócio.</p><div class="contact-actions"><a class="btn solid" href="mailto:bacfidalgo@gmail.com?subject=Vamos%20dar%20vida%20ao%20meu%20neg%C3%B3cio">Falar sobre o meu projeto ↗</a><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div><p class="eyebrow" style="margin-top:28px">bacfidalgo@gmail.com</p></div>
+ </section>
 </main>
-
-<footer>
-  <span class="mono">© BR Web Studio 2026 · Independent by design</span>
-  <span class="mono">38°43′ N · 9°08′ W · Portugal</span>
-</footer>
-
+<footer class="site-footer"><span>© BR Web Studio 2026 · Independent by design</span><span>Estratégia · Design · Desenvolvimento</span></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(function () {
-  /* Email de contacto: muda só esta linha. */
-  var CONTACT_EMAIL = 'bacfidalgo@gmail.com';
-  var RUNTIME = 160; /* duração do "filme", em segundos */
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $ = function (s, c) { return (c || document).querySelector(s); };
-  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-
-  $('#mail').textContent = CONTACT_EMAIL;
-  $('#mailto').setAttribute('href', 'mailto:' + CONTACT_EMAIL);
-
-  /* estado partilhado entre a linha de tempo e o WebGL / áudio */
-  var S = { cam: 0, gl: 1, ico: 0, energy: 0.2 };
-  var tx = 0, ty = 0, mx = 0, my = 0, lenis = null, tl = null, scrollP = 0;
-
-  window.addEventListener('pointermove', function (e) {
-    tx = e.clientX / window.innerWidth * 2 - 1;
-    ty = e.clientY / window.innerHeight * 2 - 1;
-  }, { passive: true });
-
-  /* copiar email */
-  var copyBtn = $('#copy');
-  copyBtn.addEventListener('click', function () {
-    var done = function () { copyBtn.textContent = 'Copiado ✓'; setTimeout(function () { copyBtn.textContent = 'Copiar'; }, 1800); };
-    var fallback = function () {
-      try { var r = document.createRange(); r.selectNodeContents($('#mail')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
-      copyBtn.textContent = 'Seleciona e copia';
-    };
-    try { navigator.clipboard.writeText($('#mail').textContent).then(done, fallback); } catch (e) { fallback(); }
-  });
-
-  /* ---------- SOM (gerado, sem ficheiros) ---------- */
-  var snd = { ctx: null, on: false };
-  function sndInit() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    var c = snd.ctx = new AC();
-    var master = c.createGain(); master.gain.value = 0; master.connect(c.destination);
-    var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180; lp.Q.value = 4;
-    var dg = c.createGain(); dg.gain.value = 0.5;
-    function osc(type, f, det) { var o = c.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det || 0; return o; }
-    [osc('sawtooth', 55, -6), osc('sawtooth', 55, 7), osc('sine', 27.5, 0), osc('triangle', 82.4, 3)].forEach(function (o) { o.connect(lp); o.start(); });
-    lp.connect(dg); dg.connect(master);
-    var lfo = osc('sine', 0.07), lg = c.createGain(); lg.gain.value = 90; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
-    var buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = buf.getChannelData(0);
-    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
-    var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 0.6;
-    var ng = c.createGain(); ng.gain.value = 0.03; src.connect(bp); bp.connect(ng); ng.connect(master); src.start();
-    snd.master = master; snd.lp = lp; snd.buf = buf;
-    return true;
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let lenis=null;
+ if(window.Lenis&&!reduce){
+  lenis=new Lenis({lerp:0.045,smoothWheel:true,wheelMultiplier:0.68,touchMultiplier:1.02,syncTouch:false});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ }
+ if(!reduce&&window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.reveal').forEach(el=>gsap.fromTo(el,{autoAlpha:0,y:42},{autoAlpha:1,y:0,duration:1.25,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%',once:true}}));
+  const track=document.querySelector('#horizontalTrack');
+  if(track&&window.innerWidth>800){
+   const distance=()=>Math.max(0,track.scrollWidth-window.innerWidth);
+   gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:'.horizontal-section',start:'top top',end:()=>'+='+distance()*1.65,pin:true,scrub:1.45,anticipatePin:1,invalidateOnRefresh:true}});
   }
-  var lastHit = 0;
-  function hit() {
-    if (!snd.on || !snd.ctx) return;
-    var now = Date.now(); if (now - lastHit < 700) return; lastHit = now;
-    var c = snd.ctx, t = c.currentTime;
-    var s = c.createBufferSource(); s.buffer = snd.buf;
-    var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2;
-    f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(3200, t + 0.5);
-    var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 0.12); g.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
-    s.connect(f); f.connect(g); g.connect(snd.master); s.start(t); s.stop(t + 1);
-    var o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.7);
-    var og = c.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.7, t + 0.03); og.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
-    o.connect(og); og.connect(snd.master); o.start(t); o.stop(t + 1.2);
-  }
-  var sndBtn = $('#snd');
-  sndBtn.addEventListener('click', function () {
-    try {
-      if (!snd.ctx && !sndInit()) { sndBtn.textContent = 'Som indisponível'; return; }
-      snd.on = !snd.on;
-      if (snd.on) { snd.ctx.resume(); snd.master.gain.setTargetAtTime(0.38, snd.ctx.currentTime, 0.4); }
-      else { snd.master.gain.setTargetAtTime(0, snd.ctx.currentTime, 0.2); setTimeout(function () { if (!snd.on) snd.ctx.suspend(); }, 700); }
-      sndBtn.textContent = snd.on ? 'Som: ligado' : 'Som: desligado';
-      sndBtn.setAttribute('aria-pressed', snd.on ? 'true' : 'false');
-    } catch (e) { sndBtn.textContent = 'Som indisponível'; }
-  });
-
-  /* ---------- LINHA DE TEMPO ---------- */
-  var hasGSAP = !!(window.gsap && window.ScrollTrigger);
-  var CHAPTERS = [[0, 'Abertura'], [11, 'A história'], [34, 'A ideia'], [50, 'Projetos'], [77, 'Créditos'], [93, 'Próximo capítulo']];
-
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-  function goTo(t) {
-    var st = tl && tl.scrollTrigger; if (!st) return;
-    var y = st.start + (t / 100) * (st.end - st.start);
-    if (lenis) lenis.scrollTo(y, { duration: 1.8 }); else window.scrollTo({ top: y, behavior: 'smooth' });
-  }
-
-  function buildFilm() {
-    gsap.registerPlugin(ScrollTrigger);
-    document.body.classList.add('is-film');
-    var root = document.documentElement; root.classList.add('is-film');
-    document.body.classList.add('is-film');
-
-    if (window.Lenis) {
-      try {
-        lenis = new Lenis({
-          lerp: 0.075,
-          smoothWheel: true,
-          wheelMultiplier: 0.88,
-          touchMultiplier: 1.05,
-          syncTouch: false,
-          gestureOrientation: 'vertical'
-        });
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-        gsap.ticker.lagSmoothing(0);
-      } catch (e) { lenis = null; }
-    }
-
-    /* ticks dos capítulos */
-    var track = $('#track');
-    CHAPTERS.forEach(function (c) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'tick'; b.style.left = c[0] + '%';
-      b.setAttribute('aria-label', 'Ir para: ' + c[1]); b.title = c[1];
-      b.addEventListener('click', function () { goTo(c[0] === 0 ? 0 : c[0] + 0.6); });
-      track.appendChild(b);
-    });
-    $('#hudcta').addEventListener('click', function (e) { e.preventDefault(); goTo(100); });
-    $('.logo').addEventListener('click', function (e) { e.preventDefault(); goTo(0); });
-
-    var chapterEl = $('#chapter'), tcEl = $('#tc'), fillEl = $('#fill');
-    var shots = [$('#s1'), $('#s2'), $('#s3')];
-    var starts = [52.4, 60.4, 68.4], D = 8.4;
-    var grade = $('#grade'), flash = $('#flash');
-
-    tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: '#film', start: 'top top',
-        end: function () { return '+=' + window.innerHeight * 8; },
-        pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: function (self) {
-          var p = self.progress, t = p * 100;
-          var secs = p * RUNTIME, mm = Math.floor(secs / 60), ss = Math.floor(secs % 60), ff = Math.floor((secs % 1) * 24);
-          tcEl.textContent = pad(mm) + ':' + pad(ss) + ':' + pad(ff);
-          fillEl.style.width = t + '%';
-          var name = CHAPTERS[0][1];
-          for (var i = 0; i < CHAPTERS.length; i++) { if (t >= CHAPTERS[i][0]) name = CHAPTERS[i][1]; }
-          if (chapterEl.textContent !== name) chapterEl.textContent = name;
-        }
-      }
-    });
-    tl.to({}, { duration: 100 }, 0);
-
-    function beatIn(el, t) {
-      tl.fromTo(el, { autoAlpha: 0, y: 36, filter: 'blur(14px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 2.4, ease: 'power2.out' }, t);
-      var heading = $('h1, h2', el);
-      if (heading) {
-        tl.fromTo(heading,
-          { clipPath: 'inset(0 0 105% 0)', yPercent: 14 },
-          { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.9, ease: 'power3.out' },
-          t + 0.12
-        );
-      }
-    }
-    function beatOut(el, t) { tl.to(el, { autoAlpha: 0, y: -30, filter: 'blur(14px)', duration: 2.2, ease: 'power2.in' }, t); }
-
-    /* hidden at start (except beat A) */
-    gsap.set(['#bB', '#bC', '#bD', '#bE', '#credits', '#contact'].map(function (s) { return $(s); }), { autoAlpha: 0 });
-    gsap.set(shots, { autoAlpha: 0 });
-
-    /* ATO I – abertura: máscara tipográfica da primeira frase */
-    tl.fromTo($('#bA h1'),
-      { clipPath: 'inset(0 0 105% 0)', yPercent: 14 },
-      { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 2.1, ease: 'power3.out' },
-      1.8
-    );
-    beatOut($('#bA'), 8);
-    /* ATO II – a história */
-    beatIn($('#bB'), 11.5); beatOut($('#bB'), 20.5);
-    beatIn($('#bC'), 23); beatOut($('#bC'), 32);
-    /* ATO III – a ideia */
-    beatIn($('#bD'), 35.5); beatOut($('#bD'), 46);
-    /* capítulo dos projetos */
-    beatIn($('#bE'), 48.5); beatOut($('#bE'), 50.4);
-
-    /* câmara e estado global */
-    tl.to(S, { cam: 0.62, duration: 50 }, 0);
-    tl.to(S, { energy: 0.45, duration: 34 }, 0);
-    tl.to(S, { energy: 0.85, duration: 18 }, 34);
-    tl.to(S, { ico: 1, duration: 10 }, 30);
-    tl.to(S, { ico: 0, duration: 4 }, 48);
-    tl.to(S, { gl: 0, duration: 3 }, 50);
-    tl.to(S, { gl: 1, duration: 3 }, 77);
-    tl.to(S, { cam: 1, duration: 23 }, 77);
-    tl.to(S, { energy: 0.3, duration: 20 }, 77);
-
-    /* correção de cor por ato */
-    tl.to(grade, { backgroundColor: '#3a5a80', opacity: 0.4, duration: 6 }, 12);
-    tl.to(grade, { backgroundColor: '#e7b66b', opacity: 0.22, duration: 6 }, 34);
-    tl.to(grade, { opacity: 0, duration: 3 }, 50);
-    tl.to(grade, { backgroundColor: '#e7b66b', opacity: 0.16, duration: 4 }, 78);
-
-    /* planos: corte, travelling e push-in */
-    function cut(t) {
-      tl.to(flash, { opacity: 0.5, duration: 0.2 }, t - 0.1);
-      tl.to(flash, { opacity: 0, duration: 0.5 }, t + 0.1);
-      tl.call(hit, null, t);
-    }
-    shots.forEach(function (shot, i) {
-      var s = starts[i];
-      tl.fromTo(shot, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, s);
-      tl.fromTo($('.shot-scene', shot), { scale: 1 }, { scale: 1.16, duration: D }, s);
-      $$('.l', shot).forEach(function (l) {
-        var d = parseFloat(l.dataset.d) || 0.3;
-        tl.fromTo(l, { x: -d * 150 }, { x: d * 150, duration: D }, s);
-      });
-      var copy = $('.copy', shot);
-      var shotTitle = $('h3', copy);
-      tl.fromTo(copy, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power2.out' }, s + 1.2);
-      if (shotTitle) {
-        tl.fromTo(shotTitle,
-          { clipPath: 'inset(0 0 105% 0)', yPercent: 12 },
-          { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.45, ease: 'power3.out' },
-          s + 1.28
-        );
-      }
-      tl.to(copy, { autoAlpha: 0, y: -14, duration: 0.8 }, s + D - 1.8);
-      tl.to(shot, { autoAlpha: 0, duration: 0.8 }, s + D - 0.8);
-      cut(s + 0.2);
-    });
-
-    /* créditos e final */
-    var cr = $('#credits');
-    tl.fromTo(cr, { autoAlpha: 1, y: function () { return window.innerHeight; } }, { y: function () { return -cr.offsetHeight; }, duration: 17.5 }, 76.5);
-    tl.call(hit, null, 78);
-    tl.fromTo($('#contact'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 2.6, ease: 'power2.out' }, 93.4);
-    var finalTitle = $('#contact h2');
-    if (finalTitle) {
-      tl.fromTo(finalTitle,
-        { clipPath: 'inset(0 0 105% 0)', yPercent: 12 },
-        { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.8, ease: 'power3.out' },
-        94
-      );
-    }
-
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { ScrollTrigger.refresh(); }); }
-  }
-
-  if (hasGSAP && !reduce) {
-    buildFilm();
-  } else {
-    /* modo estático: leitura normal, com âncoras */
-    $$('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var id = a.getAttribute('href'); var t = id === '#top' ? document.body : $(id);
-        if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      });
-    });
-    window.addEventListener('scroll', function () {
-      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      scrollP = Math.min(1, Math.max(0, window.scrollY / max)); S.cam = scrollP;
-    }, { passive: true });
-  }
-
-  /* ---------- parallax de rato + áudio (loop único) ---------- */
-  var layers = $$('.l[data-d]');
-  function frame() {
-    mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
-    if (!reduce) {
-      for (var i = 0; i < layers.length; i++) {
-        var d = parseFloat(layers[i].dataset.d);
-        layers[i].style.translate = (-mx * d * 38).toFixed(1) + 'px ' + (-my * d * 26).toFixed(1) + 'px';
-      }
-    }
-    if (snd.on && snd.ctx) { snd.lp.frequency.setTargetAtTime(150 + S.energy * 750, snd.ctx.currentTime, 0.3); }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  /* ---------- WEBGL: túnel de partículas ---------- */
-  function initGL() {
-    if (!window.THREE) return;
-    var canvas = $('#gl'), renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: true, powerPreference: 'high-performance' }); }
-    catch (e) { canvas.hidden = true; return; }
-    var pr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 430 ? 1.15 : (window.innerWidth < 700 ? 1.35 : 1.75));
-    renderer.setPixelRatio(pr);
-    var scene = new THREE.Scene();
-    var cam = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
-
-    var N = window.innerWidth < 430 ? 800 : (window.innerWidth < 700 ? 1200 : 3200);
-    var pos = new Float32Array(N * 3), seed = new Float32Array(N);
-    for (var i = 0; i < N; i++) {
-      var a = Math.random() * Math.PI * 2;
-      var r = 2.4 + Math.pow(Math.random(), 0.6) * 17;
-      pos[i * 3] = Math.cos(a) * r;
-      pos[i * 3 + 1] = Math.sin(a) * r * 0.72;
-      pos[i * 3 + 2] = 10 - Math.random() * 92;
-      seed[i] = Math.random();
-    }
-    var geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
-    var mat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { uTime: { value: 0 }, uPx: { value: pr }, uA: { value: new THREE.Color(0xece7dc) }, uB: { value: new THREE.Color(0xe7b66b) } },
-      vertexShader: 'attribute float aSeed; uniform float uTime; uniform float uPx; varying float vA; varying float vS;' +
-        'void main(){ vec3 p = position; p.x += sin(uTime*.3 + aSeed*20.)*.35; p.y += cos(uTime*.25 + aSeed*17.)*.35;' +
-        'vec4 mv = modelViewMatrix * vec4(p,1.); gl_Position = projectionMatrix * mv; float d = -mv.z;' +
-        'gl_PointSize = (1.2 + aSeed*2.8) * uPx * (20. / max(d,.5));' +
-        'vA = smoothstep(64.,8.,d) * smoothstep(.3,2.,d); vS = aSeed; }',
-      fragmentShader: 'uniform vec3 uA; uniform vec3 uB; varying float vA; varying float vS;' +
-        'void main(){ float r = length(gl_PointCoord - .5); float a = smoothstep(.5,.0,r) * vA;' +
-        'vec3 c = mix(uA, uB, step(.82, vS)); gl_FragColor = vec4(c, a*.9); }'
-    });
-    scene.add(new THREE.Points(geo, mat));
-
-    var icoMat = new THREE.MeshBasicMaterial({ color: 0xe7b66b, wireframe: true, transparent: true, opacity: 0 });
-    var ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 1), icoMat);
-    ico.position.set(0, 0, -22);
-    scene.add(ico);
-    var rings = [];
-    for (var k = 0; k < 6; k++) {
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(4.2 + (k % 3) * 1.4, 0.018, 8, 140), new THREE.MeshBasicMaterial({ color: 0xece7dc, transparent: true, opacity: 0.22 }));
-      ring.position.set(0, 0, -14 - k * 13);
-      ring.rotation.x = 0.15 * (k % 2 ? 1 : -1);
-      rings.push(ring); scene.add(ring);
-    }
-
-    function resize() {
-      var w = window.innerWidth, h = window.innerHeight;
-      renderer.setSize(w, h, false);
-      cam.aspect = w / h; cam.updateProjectionMatrix();
-    }
-    window.addEventListener('resize', resize); resize();
-
-    var clock = new THREE.Clock();
-    function render() {
-      var t = clock.getElapsedTime();
-      var z = 8 - S.cam * 76;
-      cam.position.set(mx * 0.9, -my * 0.55, z);
-      cam.rotation.y = -mx * 0.07; cam.rotation.x = my * 0.05;
-      mat.uniforms.uTime.value = t;
-      ico.position.z = z - 15;
-      ico.rotation.x = t * 0.2; ico.rotation.y = t * 0.27;
-      ico.scale.setScalar(0.5 + S.ico * 0.7);
-      icoMat.opacity = 0.5 * S.ico;
-      for (var j = 0; j < rings.length; j++) { rings[j].rotation.z = t * 0.05 * (j % 2 ? 1 : -1); }
-      canvas.style.opacity = S.gl.toFixed(3);
-      renderer.render(scene, cam);
-    }
-    if (reduce) { render(); window.addEventListener('resize', render); return; }
-    var glFrame = 0, glRunning = false;
-    function loop() {
-      if (!glRunning || document.hidden) { glFrame = 0; return; }
-      render();
-      glFrame = requestAnimationFrame(loop);
-    }
-    function startGL() {
-      if (glRunning || document.hidden) return;
-      glRunning = true;
-      loop();
-    }
-    function stopGL() {
-      glRunning = false;
-      if (glFrame) cancelAnimationFrame(glFrame);
-      glFrame = 0;
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stopGL();
-      else startGL();
-    });
-    startGL();
-  }
-  initGL();
+  gsap.to('.hero-media img',{yPercent:13,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.5}});
+  window.addEventListener('load',()=>ScrollTrigger.refresh());
+ }else{
+  document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none'});
+ }
 })();
 </script>
 </body>
