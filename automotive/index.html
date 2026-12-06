@@ -63,24 +63,113 @@ footer{padding:30px 0 40px;border-top:1px solid var(--line)}.footer-top{display:
 @media(max-width:620px){.story-section{padding-top:82px;padding-bottom:90px}.story-heading{font-size:49px;margin-bottom:35px}.story-visual{position:relative;height:48svh;min-height:320px;max-height:480px}.story-chapter{min-height:0;padding:52px 0;opacity:1}.story-chapter h3{font-size:39px}.story-chapter p{font-size:12px}.story-visual-caption{left:18px;right:18px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.story-visual-image,.story-chapter{transition:none!important}.story-visual-image{transform:none!important}}
 
+
+/* ETAPAS 2–8 — acabamento cinematográfico, narrativa e responsividade */
+:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.skip-link{position:fixed;z-index:1200;top:12px;left:12px;padding:12px 16px;background:var(--gold);color:#090909;font-size:12px;transform:translateY(-160%);transition:transform .25s}
+.skip-link:focus{transform:translateY(0)}
+.hero{isolation:isolate}
+.hero-media{will-change:transform;filter:saturate(.82) contrast(1.05)}
+.hero-light{position:absolute;z-index:1;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 68% 42%,#d0b38b22 0%,transparent 36%),linear-gradient(112deg,transparent 35%,#ffffff0a 50%,transparent 65%);mix-blend-mode:screen;opacity:.8;transform:translate3d(var(--light-x,0),var(--light-y,0),0)}
+.hero-index{position:absolute;z-index:3;right:44px;top:48%;display:flex;align-items:center;gap:14px;writing-mode:vertical-rl;color:#d4c7b5;opacity:.8}
+.hero-index i{height:48px;width:1px;background:linear-gradient(var(--gold),transparent)}
+.hero h1{max-width:1100px;text-wrap:balance}
+.hero h1 em{text-shadow:0 0 42px #c7a47720}
+.hero-kicker{letter-spacing:.18em}
+.hero-copy{max-width:390px}
+.hero-actions .circle-link{box-shadow:0 0 0 0 #c7a47744}
+.hero-actions .circle-link:hover{box-shadow:0 0 0 10px #c7a47717}
+.marquee{position:relative}
+.marquee:before,.marquee:after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:8%;pointer-events:none}
+.marquee:before{left:0;background:linear-gradient(90deg,#0d0d0d,transparent)}
+.marquee:after{right:0;background:linear-gradient(270deg,#0d0d0d,transparent)}
+/* Serviços passam a funcionar como um conjunto editorial de cartões */
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
+.service-grid .service-row{min-height:290px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:13px;background:#101010;overflow:hidden}
+.service-grid .service-row:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;opacity:.25;transform:scale(1.02);transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .7s}
+.service-grid .service-row:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=80')}
+.service-grid .service-row:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=80')}
+.service-grid .service-row:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1100&q=80')}
+.service-grid .service-row:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1100&q=80')}
+.service-grid .service-row:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808f2 0%,#080808a6 42%,#08080810 100%)}
+.service-grid .service-row:hover{padding:28px;transform:none}
+.service-grid .service-row:hover:before{opacity:.48;transform:scale(1.08)}
+.service-grid .service-num,.service-grid .service-name,.service-grid .service-desc,.service-grid .service-arrow{position:relative;z-index:2}
+.service-grid .service-num{order:0}
+.service-grid .service-name{order:1;font-size:clamp(23px,2.5vw,34px)}
+.service-grid .service-desc{order:2;max-width:390px;grid-column:auto;grid-row:auto}
+.service-grid .service-arrow{position:absolute;z-index:3;right:28px;top:28px}
+.service-grid .service-row:hover .service-arrow{transform:translate(5px,-5px)}
+/* Galeria com enquadramento editorial e informação integrada */
+.gallery-card{background:#101010}
+.gallery-img{position:relative;overflow:hidden}
+.gallery-img:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05050555,transparent 38%);pointer-events:none}
+.gallery-tag{position:absolute;z-index:2;left:22px;top:22px;color:#f0e5d5;background:#0909099c;padding:10px 12px;backdrop-filter:blur(8px)}
+.gallery-card:nth-child(2){transform:translateY(100px)}
+.gallery-card:hover{z-index:2}
+.gallery-meta{padding:20px 2px}
+.gallery-meta strong{font-size:13px;letter-spacing:-.02em}
+.feature-frame{isolation:isolate}
+.feature-image{filter:saturate(.82) contrast(1.04)}
+.feature-frame:after{content:"";position:absolute;inset:0;border:1px solid #ffffff20;pointer-events:none}
+.feature-caption{z-index:2}
+.process-item{transition:padding .4s ease,background .4s ease}
+.process-item:hover{padding-left:12px;background:#ffffff04}
+.faq-item summary{transition:color .25s}
+.faq-item summary:hover{color:var(--gold)}
+.faq-item summary:focus-visible{outline-offset:4px}
+.contact-panel{box-shadow:0 25px 90px #0005}
+.contact-btn{transition:transform .35s ease,background .35s,color .35s}
+.contact-btn:hover{transform:translateY(-3px)}
+a,button{-webkit-tap-highlight-color:transparent}
+@media(max-width:900px){
+ .hero-index{right:24px;top:40%;font-size:8px}
+ .service-grid .service-row{min-height:270px;padding:24px}
+ .service-grid .service-row:hover{padding:24px}
+ .gallery-card:nth-child(2){transform:translateY(65px)}
+}
+@media(max-width:620px){
+ .hero-index{display:none}
+ .hero-light{opacity:.4}
+ .hero-media{background-position:61% center}
+ .hero h1{font-size:clamp(56px,15.2vw,88px);max-width:100%}
+ .hero-copy{max-width:310px}
+ .service-grid{grid-template-columns:1fr}
+ .service-grid .service-row{min-height:260px;padding:23px}
+ .service-grid .service-row:hover{padding:23px}
+ .service-grid .service-arrow{right:22px;top:22px}
+ .service-grid .service-desc{max-width:330px}
+ .gallery-card:nth-child(2){transform:none}
+ .gallery-img,.gallery-card:nth-child(2) .gallery-img{height:clamp(270px,82vw,410px)}
+ .gallery-tag{left:15px;top:15px;font-size:8px}
+ .marquee{padding:18px 0}
+ .footer-links a{padding:8px 0}
+ .menu-toggle{min-width:72px;min-height:44px;text-align:right}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-media,.hero-light,.service-grid .service-row:before{will-change:auto}
+ .service-grid .service-row:hover:before{transform:none}
+ .contact-btn:hover{transform:none}
+}
+
 </style>
 </head>
-<body class="loading">
+<body class="loading"><a class="skip-link" href="#atelier">Saltar para o conteúdo</a>
 <div class="loader"><div class="loader-inner"><div class="loader-mark"><span>V</span><span>A</span><span>N</span><span>T</span><span>A</span><span style="color:#c7a477">.</span></div><div class="loader-line"><i></i></div><div class="mono" style="color:#8e8b84">Automotive Atelier · Cuidado de precisão</div></div></div>
 <div class="grain"></div><div class="cursor"></div><div class="cursor-ring"></div>
-<header><div class="wrap nav"><a class="brand" href="#">VANTA<span>.</span></a><nav class="nav-center"><a href="#atelier">O atelier</a><a href="#servicos">Serviços</a><a href="#trabalho">Trabalho</a><a href="#processo">Método</a><a href="#perguntas">Perguntas</a></nav><div class="nav-right"><a class="nav-cta" href="#contacto">Agendar experiência ↗</a><button class="menu-toggle" aria-label="Abrir navegação">Menu +</button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#">VANTA<span>.</span></a><nav class="nav-center" id="primary-navigation"><a href="#atelier">O atelier</a><a href="#servicos">Serviços</a><a href="#trabalho">Trabalho</a><a href="#processo">Método</a><a href="#perguntas">Perguntas</a></nav><div class="nav-right"><a class="nav-cta" href="#contacto">Agendar experiência ↗</a><button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-navigation">Menu +</button></div></div></header>
 <main>
-<section class="hero"><div class="ambient-orb" aria-hidden="true"><i></i></div><div class="hero-media"></div><div class="wrap hero-content"><div class="hero-kicker mono"><span>Cuidado de precisão · Proteção · Acabamento</span></div><h1><span class="line"><span>Mais do que</span></span><span class="line"><span>uma <em>superfície.</em></span></span></h1><div class="hero-bottom"><p class="hero-copy">Cuidado automóvel de precisão, pensado para preservar valor, recuperar profundidade de cor e proteger cada superfície. Cada intervenção começa com uma avaliação e termina com uma entrega inspecionada ao detalhe.</p><div class="hero-actions"><a class="circle-link magnetic" href="#atelier" aria-label="Explorar">↘</a><a class="text-link" href="#atelier">Conheça o atelier</a></div></div></div><div class="scroll-cue mono">Explore o atelier</div></section>
+<section class="hero"><div class="ambient-orb" aria-hidden="true"><i></i></div><div class="hero-media" aria-hidden="true"></div><div class="hero-light" aria-hidden="true"></div><div class="hero-index mono" aria-hidden="true"><span>V / 001</span><i></i><span>PRECISION CARE</span></div><div class="wrap hero-content"><div class="hero-kicker mono"><span>Cuidado de precisão · Proteção · Acabamento</span></div><h1><span class="line"><span>Mais do que</span></span><span class="line"><span>uma <em>superfície.</em></span></span></h1><div class="hero-bottom"><p class="hero-copy">Cuidado automóvel de precisão, pensado para preservar valor, recuperar profundidade de cor e proteger cada superfície. Cada intervenção começa com uma avaliação e termina com uma entrega inspecionada ao detalhe.</p><div class="hero-actions"><a class="circle-link magnetic" href="#atelier" aria-label="Explorar">↘</a><a class="text-link" href="#atelier">Conheça o atelier</a></div></div></div><div class="scroll-cue mono">Explore o atelier</div></section>
 <div class="marquee"><div class="marquee-track"><span>Correção de pintura <b>✳</b></span><span>Proteção de superfícies <b>✳</b></span><span>Detalhe interior <b>✳</b></span><span>Acabamento de precisão <b>✳</b></span><span>Correção de pintura <b>✳</b></span><span>Proteção de superfícies <b>✳</b></span><span>Detalhe interior <b>✳</b></span><span>Acabamento de precisão <b>✳</b></span></div></div>
 <section class="section intro" id="atelier"><div class="wrap intro-grid"><div><div class="section-label mono reveal">01 / O atelier</div><h2 class="reveal">Não é apenas um carro.<br><span>É uma presença.</span></h2></div><div class="intro-aside reveal"><p>Na VANTA, cada automóvel recebe uma abordagem ajustada ao seu estado, utilização e objetivos. Avaliamos a pintura, os materiais e os detalhes antes de recomendar qualquer intervenção. O resultado pretendido é definido consigo — sem tratamentos desnecessários.</p><a class="under-link" href="#servicos">Conhecer o método <i>↗</i></a></div></div></section>
 <section class="section story-section" id="experiencia"><div class="wrap"><div class="section-label mono reveal">02 / A experiência</div><h2 class="story-heading reveal">O cuidado acontece<br><span>em cada etapa.</span></h2><div class="story-layout"><div class="story-visual" aria-hidden="true"><div class="story-visual-image is-active" data-story-visual="0"></div><div class="story-visual-image" data-story-visual="1"></div><div class="story-visual-image" data-story-visual="2"></div><div class="story-visual-shade"></div><div class="story-visual-caption"><span class="mono" data-story-count>01 / 03</span><span class="mono" data-story-name>Observar</span></div></div><div class="story-chapters"><article class="story-chapter is-active" data-story-chapter="0"><div class="story-chapter-index mono">01 — Observar</div><h3>Antes de tocar,<br><em>compreender.</em></h3><p>O estado da pintura, os materiais e a utilização do veículo contam uma história. Começamos por ouvir, observar e identificar o que realmente precisa de atenção.</p></article><article class="story-chapter" data-story-chapter="1"><div class="story-chapter-index mono">02 — Intervir</div><h3>Cada gesto<br><em>tem intenção.</em></h3><p>Definimos um plano adequado ao veículo e executamos cada tratamento com método. Sem soluções universais, sem etapas desnecessárias — apenas o trabalho certo para o resultado pretendido.</p></article><article class="story-chapter" data-story-chapter="2"><div class="story-chapter-index mono">03 — Preservar</div><h3>O resultado<br><em>continua depois.</em></h3><p>A entrega inclui uma inspeção cuidada e recomendações de manutenção. Porque um bom acabamento também depende de saber como o preservar no dia a dia.</p></article></div></div></div></section>
-<section class="section" id="servicos"><div class="wrap"><div class="services-head"><div><div class="section-label mono reveal">02 / Serviços</div><h2 class="reveal">Tratamentos<br>pensados ao <span style="color:#77746d">detalhe.</span></h2></div><p class="reveal">Escolha o ponto de partida. A intervenção final é definida depois de observarmos o veículo e percebermos o resultado que procura.</p></div><div class="service-list">
+<section class="section" id="servicos"><div class="wrap"><div class="services-head"><div><div class="section-label mono reveal">02 / Serviços</div><h2 class="reveal">Tratamentos<br>pensados ao <span style="color:#77746d">detalhe.</span></h2></div><p class="reveal">Escolha o ponto de partida. A intervenção final é definida depois de observarmos o veículo e percebermos o resultado que procura.</p></div><div class="service-list service-grid">
 <a class="service-row" href="#contacto"><span class="service-num mono">01</span><span class="service-name">Correção de pintura</span><span class="service-desc">Avaliação e polimento técnico para reduzir marcas superficiais e recuperar clareza, profundidade e uniformidade visual.</span><span class="service-arrow">↗</span></a>
 <a class="service-row" href="#contacto"><span class="service-num mono">02</span><span class="service-name">Proteção cerâmica</span><span class="service-desc">Aplicação de proteção adequada à preparação da pintura, para facilitar a manutenção e ajudar a preservar o acabamento.</span><span class="service-arrow">↗</span></a>
 <a class="service-row" href="#contacto"><span class="service-num mono">03</span><span class="service-name">Detalhe interior</span><span class="service-desc">Limpeza cuidada de estofos, pele, plásticos e zonas de difícil acesso, respeitando os materiais e o seu estado.</span><span class="service-arrow">↗</span></a>
 <a class="service-row" href="#contacto"><span class="service-num mono">04</span><span class="service-name">Acabamentos personalizados</span><span class="service-desc">Atenção aos detalhes estéticos e acabamentos específicos, definidos em função do veículo e das preferências do proprietário.</span><span class="service-arrow">↗</span></a>
 </div></div></section>
-<section class="section gallery" id="trabalho"><div class="wrap"><div class="section-label mono reveal">03 / Trabalhos selecionados</div><div class="services-head"><h2 class="reveal">O detalhe faz<br>a diferença.</h2><p class="reveal">Uma seleção visual de trabalhos e acabamentos. Cada veículo exige uma avaliação própria e uma solução adequada.</p></div><div class="gallery-grid"><article class="gallery-card reveal"><div class="gallery-img one"></div><div class="gallery-meta"><strong>Pintura e acabamento</strong><span>01 — Paintwork</span></div></article><article class="gallery-card reveal"><div class="gallery-img two"></div><div class="gallery-meta"><strong>Detalhe exterior</strong><span>02 — Detail</span></div></article></div></div></section>
+<section class="section gallery" id="trabalho"><div class="wrap"><div class="section-label mono reveal">03 / Trabalhos selecionados</div><div class="services-head"><h2 class="reveal">O detalhe faz<br>a diferença.</h2><p class="reveal">Uma seleção visual de trabalhos e acabamentos. Cada veículo exige uma avaliação própria e uma solução adequada.</p></div><div class="gallery-grid"><article class="gallery-card reveal"><div class="gallery-img one"><span class="gallery-tag mono">01 / PAINT CORRECTION</span></div><div class="gallery-meta"><strong>Pintura e acabamento</strong><span>01 — Paintwork</span></div></article><article class="gallery-card reveal"><div class="gallery-img two"><span class="gallery-tag mono">02 / EXTERIOR DETAIL</span></div><div class="gallery-meta"><strong>Detalhe exterior</strong><span>02 — Detail</span></div></article></div></div></section>
 <section class="section process" id="processo"><div class="wrap process-grid"><div><div class="section-label mono reveal">04 / O método</div><h2 class="reveal">Um processo<br>assente na <span>precisão.</span></h2></div><div class="process-list"><article class="process-item reveal"><span class="mono">01</span><div><h3>Avaliação inicial</h3><p>Observamos o estado da pintura e do interior, ouvimos o que pretende melhorar e esclarecemos as prioridades.</p></div></article><article class="process-item reveal"><span class="mono">02</span><div><h3>Plano de intervenção</h3><p>Apresentamos as opções adequadas, explicamos o que está incluído e alinhamos expectativas antes de avançar.</p></div></article><article class="process-item reveal"><span class="mono">03</span><div><h3>Inspeção e entrega</h3><p>Revemos o trabalho realizado, explicamos os cuidados de manutenção e fazemos a entrega consigo.</p></div></article></div></div></section>
 <section class="quote"><div class="wrap"><div class="quote-mark">“</div><blockquote class="reveal">A qualidade não está apenas no resultado final. <span>Está no cuidado aplicado em cada etapa.</span></blockquote><div class="mono">VANTA · Cuidado automóvel</div></div></section>
 <section class="section faq" id="perguntas"><div class="wrap faq-grid"><div><div class="section-label mono reveal">05 / Perguntas frequentes</div><h2 class="reveal">Antes de<br>começar, <span>esclarecemos.</span></h2><p class="faq-intro reveal">Cada automóvel é diferente. Estas são algumas das questões que ajudam a perceber como funciona o processo.</p></div><div class="faq-list"><details class="faq-item reveal"><summary>Como sei que tratamento é indicado para o meu carro?<span>+</span></summary><p>Começamos por avaliar o estado da pintura, os materiais e a utilização do veículo. Só depois recomendamos as opções adequadas.</p></details><details class="faq-item reveal"><summary>É possível obter um orçamento sem levar o carro?<span>+</span></summary><p>Podemos fazer uma primeira análise com fotografias e informação sobre o veículo. O valor final depende sempre da avaliação do estado e do trabalho necessário.</p></details><details class="faq-item reveal"><summary>Quanto tempo demora o serviço?<span>+</span></summary><p>Depende do tratamento, das dimensões do veículo e da condição das superfícies. O prazo é indicado antes de confirmar a marcação.</p></details><details class="faq-item reveal"><summary>O que devo fazer depois de uma proteção cerâmica?<span>+</span></summary><p>Entregamos recomendações de manutenção adequadas ao tratamento aplicado, para ajudar a preservar o acabamento ao longo do tempo.</p></details><details class="faq-item reveal"><summary>Como posso marcar uma avaliação?<span>+</span></summary><p>Entre em contacto, indique o modelo do veículo e o que pretende melhorar. O passo seguinte é combinar uma avaliação e esclarecer as opções.</p></details></div></div></section><section class="contact" id="contacto"><div class="wrap"><div class="contact-panel"><div class="contact-top"><div class="mono">06 / Fale connosco</div><div class="mono">Portugal · Mediante marcação</div></div><h2>O seu automóvel<br>merece atenção<br>ao detalhe.</h2><div class="contact-bottom"><p>Esta é uma demonstração conceptual criada pela BR Web Studio. Se procura um website com esta qualidade visual para o seu negócio, fale connosco.</p><div><a class="contact-btn magnetic" href="mailto:bacfidalgo@gmail.com?subject=BR%20Web%20Studio%20-%20Website%20para%20o%20meu%20neg%C3%B3cio">Quero um website assim <span>↗</span></a><div class="contact-note">Demonstração conceptual · BR Web Studio</div></div></div></div></div></section>
@@ -107,6 +196,52 @@ const menuButton=document.querySelector('.menu-toggle');menuButton?.addEventList
 
 <script>
 (()=>{const section=document.querySelector('.story-section');if(!section)return;const chapters=[...section.querySelectorAll('[data-story-chapter]')],images=[...section.querySelectorAll('[data-story-visual]')],count=section.querySelector('[data-story-count]'),name=section.querySelector('[data-story-name]');const labels=['Observar','Intervir','Preservar'];const activate=i=>{chapters.forEach((el,n)=>el.classList.toggle('is-active',n===i));images.forEach((el,n)=>el.classList.toggle('is-active',n===i));if(count)count.textContent=String(i+1).padStart(2,'0')+' / 03';if(name)name.textContent=labels[i]};if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)activate(Number(entry.target.dataset.storyChapter))})},{threshold:.2,rootMargin:'-30% 0px -30% 0px'});chapters.forEach(chapter=>observer.observe(chapter))}else{chapters.forEach((chapter,i)=>{const r=chapter.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)activate(i)})}})();
+</script>
+
+
+<script>
+(()=> {
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const nav=document.querySelector('.nav-center'),button=document.querySelector('.menu-toggle');
+ const closeMenu=()=>{if(!nav||!button)return;nav.classList.remove('is-open');button.setAttribute('aria-expanded','false');button.textContent='Menu +'};
+ if(button&&nav){
+  button.addEventListener('click',()=>{
+   const open=button.getAttribute('aria-expanded')!=='true';
+   button.setAttribute('aria-expanded',String(open));button.textContent=open?'Fechar ×':'Menu +';
+   nav.classList.toggle('is-open',open);
+  });
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+  addEventListener('resize',()=>{if(innerWidth>620)closeMenu()},{passive:true});
+ }
+ // Movimento subtil do foco luminoso, sem interferir com a leitura.
+ const hero=document.querySelector('.hero'),light=document.querySelector('.hero-light');
+ if(hero&&light&&fine&&!reduce){
+  let x=0,y=0,tx=0,ty=0,raf=0;
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*18;ty=((e.clientY-r.top)/r.height-.5)*14});
+  hero.addEventListener('pointerleave',()=>{tx=ty=0});
+  const tick=()=>{x+=(tx-x)*.045;y+=(ty-y)*.045;light.style.setProperty('--light-x',x+'px');light.style.setProperty('--light-y',y+'px');raf=requestAnimationFrame(tick)};
+  tick();document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}});
+ }
+ // Navegação por âncoras com deslocamento controlado e respeito por reduced motion.
+ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
+  const id=link.getAttribute('href');if(!id||id==='#')return;
+  const target=document.querySelector(id);if(!target)return;
+  e.preventDefault();target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+ }));
+ // Imagens de fundo só são ativadas quando a secção se aproxima do ecrã.
+ if('IntersectionObserver'in window){
+  const lazy=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('media-near');lazy.unobserve(entry.target)}
+  }),{rootMargin:'240px 0px'});
+  document.querySelectorAll('.service-grid .service-row,.gallery-card,.feature-frame').forEach(el=>lazy.observe(el));
+ }
+ // Pausa os efeitos de GSAP quando a página está em segundo plano.
+ document.addEventListener('visibilitychange',()=>{
+  if(!window.gsap)return;
+  if(document.hidden)gsap.globalTimeline.pause();else if(!reduce)gsap.globalTimeline.resume();
+ });
+})();
 </script>
 
 </body></html>
