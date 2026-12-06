@@ -499,11 +499,13 @@ document.querySelectorAll('.magnetic').forEach(el=>{if(!matchMedia('(pointer:fin
 </script>
 <script>
 
-/* BRWS scroll choreography: scroll itself becomes the transition system */
+/* BRWS scroll choreography: wait for GSAP, then let scroll drive the experience */
 (function(){
+ function boot(){
+ if(!window.gsap || !window.ScrollTrigger){window.setTimeout(boot,80);return;}
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const desktop=window.matchMedia('(min-width: 1000px) and (hover:hover) and (pointer:fine)').matches;
- if(reduce || !window.gsap || !window.ScrollTrigger) return;
+ if(reduce) return;
  const gs=window.gsap, ST=window.ScrollTrigger;
  gs.registerPlugin(ST);
  gs.config({nullTargetWarn:false});
@@ -557,6 +559,8 @@ document.querySelectorAll('.magnetic').forEach(el=>{if(!matchMedia('(pointer:fin
  const statement=document.querySelector('.statement blockquote');
  if(statement)gs.fromTo(statement,{scale:.88,y:48},{scale:1,y:0,ease:'none',scrollTrigger:{trigger:statement,start:'top 90%',end:'center 52%',scrub:1}});
  window.addEventListener('load',()=>ST.refresh(),{once:true});
+ }
+ boot();
 })();
 
 </script>
